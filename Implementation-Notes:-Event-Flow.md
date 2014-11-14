@@ -17,11 +17,11 @@ The framework also handles the communication between nodes and its parent and ch
 
 The implementation is mostly event driven.  TaskGraph hides some implementation details associated with distributed systems, so it is easy to develop application on top of it. 
 
-Say A is parent of B
-When A says FlagChildMetaReady
-B got ChildMetaReady called.
-B then call DataRequest on taskid of A
-framework then invoke a rpc (or something else) on A 
-now serveAsParent  on A is called.
+Say A is parent of B  
+When A says FlagChildMetaReady  
+B got ChildMetaReady called.  
+B then call DataRequest on taskid of A  
+framework then invoke a rpc (or something else) on A   
+now serveAsParent  on A is called.  
 when it returns, ParentDataReady will be called on B.
 
