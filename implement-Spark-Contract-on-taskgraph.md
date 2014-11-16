@@ -10,5 +10,5 @@ To implement Spark, we simply need to implement a thin layer on top of taskgraph
 5.	The interface we need to expose to application developer at this level will be extremely simple:  
 type DataItemHandler interface {  
 		Process(item DataItem, param BroadcastVariable,  gradient Accumulator)  
-}
+}  
 which basically take a data point and readonly broadcast variable, and save the result into accumulator.
