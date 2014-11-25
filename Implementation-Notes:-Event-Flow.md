@@ -6,8 +6,8 @@ The simplest configuration is each task has one primary copy (or running on one 
 
 As node starts in cloud, framework code inside it should grab the etcd information to decide which task it should take on.  Use this information, along with TaskBuilder supplied by app developer, framework code can figure out which task implementation should be running on current node. It should call Init on the task implementation, so that task implementation know which task id it takes on, and topology can define local connection for it.  As soon as driver calls framework.Start, framework code should go into the loop where it does the following and then wait for event to handle.
 
-First thing it does is setup watch for epochid, epochid should always start with 0.
-Immediately after, framework call handleEpoch with epochid = 0: it does the following things (note that this same process is done on node recovery, except that it use the current epochID from etcd, also the same process will be run every time epcohid in etcd changes):
+We maintain global epoch in etcd, it was set to 0 when job was started by controller. All nodes will setup watch for epoch. Inside Start, framework implementation will check with etcd to figure out what is the current global epoch. When some node calls IncEpoch on framework, all node will be notified with new epoch value. Upon receiving
+the new value, framework does the following things:
 1.	figure out master copy of parents/children for this epoch, and setup watches for these status. (Using topology supplied by app developer)
 2.	 call SetEpoch on task implementation so that it can setup application dependent logic.
 
