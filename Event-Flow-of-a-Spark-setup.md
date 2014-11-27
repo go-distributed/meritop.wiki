@@ -13,7 +13,7 @@ B invoke framework.DataRequest from B to get child data (gradient in spark setti
 B got notified with ChildDataReady, B merges child data with local copy and FlagChildMetaReady  
 A got notified with ChildMetaReady  
 A invoke framework.DataRequest form B to get child data  
-B got notified with ChildDataReady, merges child data from all children, and decide whether there should be another epoch, if so, it invoke framework.IncEpoch.
+A got notified with ChildDataReady, merges child data from all children, and decide whether there should be another epoch, if so, it invoke framework.IncEpoch.
 
  
  
