@@ -7,3 +7,46 @@ The data slaves can provide RDD support naturally. Application define how their 
 
 See also a old page:
 https://github.com/go-distributed/meritop/wiki/implement-Spark-Contract-on-taskgraph
+
+Question On RDD design in Go (@Xiang, @Hongchao).
+The central idea of RDD is about drawing Datum from source and transform it into desired form, and maybe store it in a random accessible form. In old days where we have template, we can simply chain together transformer:
+
+class Transformer<OldType, NewType> {
+   NewType transform(OldType datum);
+}
+
+from 
+class Iterator<OldType> {
+   bool hasNext();
+   OldType next();
+}
+
+And potentially have the ended up in linearly accessible cache.
+
+One of the question that I don't know is without template, what is correct way of do this. I can we can simply use struct{} Dutum, and cast them when need it. So it become:
+
+DatumIteratorBuilder will take a path and build a DatumIterator
+
+type Datum struct {}
+type DatumIterator interface {
+   HasNext() bool
+   Next() Datum
+}
+
+type DatumIteratorBuilder interface {
+   Build(path string) DatumIterator
+}
+
+type DatumTransformer interface {
+   Transform(old Datum) Datum
+}
+
+type DatumStore struct {
+   Cache []Datum
+}
+
+What do you guys think? I think we need to put this in a separate directory, but note that this can be useful not just for spark, but other project as well.
+
+
+
+
