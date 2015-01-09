@@ -11,15 +11,15 @@ https://github.com/go-distributed/meritop/wiki/implement-Spark-Contract-on-taskg
 Question On RDD design in Go (@Xiang, @Hongchao).
 The central idea of RDD is about drawing Datum from source and transform it into desired form, and maybe store it in a random accessible form. In old days where we have template, we can simply chain together transformer:
 
-class Transformer<OldType, NewType> {
-   NewType transform(OldType datum);
-}
+class Transformer<OldType, NewType> {  
+   NewType transform(OldType datum);  
+}  
 
 from 
-class Iterator<OldType> {
-   bool hasNext();
-   OldType next();
-}
+class Iterator<OldType> {  
+   bool hasNext();  
+   OldType next();  
+}  
 
 And potentially have the ended up in linearly accessible cache.
 
@@ -27,19 +27,19 @@ One of the question that I don't know is without template, what is correct way o
 
 DatumIteratorBuilder will take a path and build a DatumIterator
 
-type Datum struct {}
-type DatumIterator interface {
-   HasNext() bool
-   Next() Datum
-}
+type Datum struct {}  
+type DatumIterator interface {  
+   HasNext() bool  
+   Next() Datum  
+}  
 
-type DatumIteratorBuilder interface {
-   Build(path string) DatumIterator
-}
+type DatumIteratorBuilder interface {  
+   Build(path string) DatumIterator  
+}  
 
-type DatumTransformer interface {
-   Transform(old Datum) Datum
-}
+type DatumTransformer interface {  
+   Transform(old Datum) Datum  
+}  
 
 type DatumStore struct {
    Cache []Datum
