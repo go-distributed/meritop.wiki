@@ -41,9 +41,9 @@ type DatumTransformer interface {
    Transform(old Datum) Datum  
 }  
 
-type DatumStore struct {
-   Cache []Datum
-}
+type DatumStore struct {  
+   Cache []Datum  
+}  
 
 What do you guys think? I think we need to put this in a separate directory, but note that this can be useful not just for spark, but other project as well.
 
