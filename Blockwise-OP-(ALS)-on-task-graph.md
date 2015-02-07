@@ -1,4 +1,4 @@
-Alternating Least Square is a block-wise optimization, is the common method for matrix factorization, and the ability to handle large scale ALS can be a good test for any ML platform. Matrix factorization is a bit more of under served area, so implement this has more of practical value. 
+Alternating Least Square is a block-wise optimization, the common method for matrix factorization, and the ability to handle large scale ALS can be a good test for any ML platform. Matrix factorization is a bit more of under served area, so implement this has more of practical value. 
 
 Assuming that we have MxN observation matrix A, and we want to approximate with the product of two matrix D*T, where D,T is of dimension MxK and KxN. The general idea is then simply fixing N while find better M then fixing M while find better N. 
 
